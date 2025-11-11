@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laundry Services — Place Order</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <h1>Laundry Services</h1>
+    <p>Fast. Reliable. Affordable.</p>
+    <p class="contact">Phone: <strong>0742470150</strong> | Email: <strong>kenneth githinji</strong></p>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('place_order') }}" method="post" class="order-form" id="orderForm">
+      <div class="form-row">
+        <label for="name">Your name</label>
+        <input id="name" name="name" placeholder="Optional" />
+      </div>
+
+      <div class="form-row">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" placeholder="0742470150" />
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" placeholder="kenneth githinji" />
+      </div>
+
+      <fieldset class="form-row">
+        <legend>Select service</legend>
+        <label><input type="radio" name="service" value="clothes" checked> Clothes dry cleaning (KSh 40 / kg)</label><br>
+        <label><input type="radio" name="service" value="duvet"> Duvet cleaning (KSh 500 flat)</label><br>
+        <label><input type="radio" name="service" value="carpet"> Carpet cleaning (KSh 600 flat)</label>
+      </fieldset>
+
+      <div class="form-row" id="weightRow">
+        <label for="weight">Weight (kg)</label>
+        <input id="weight" name="weight" placeholder="e.g. 3.5" />
+        <small>Enter weight only for clothes dry cleaning.</small>
+      </div>
+
+      <div class="form-row">
+        <button type="submit" class="btn">Place Order / Calculate</button>
+      </div>
+    </form>
+
+    <section class="info">
+      <h2>How pricing works</h2>
+      <ul>
+        <li>Clothes: KSh 40 per kg — enter weight in kilograms.</li>
+        <li>Duvet: KSh 500 flat.</li>
+        <li>Carpet: KSh 600 flat.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Contact: 0742470150 • kenneth githinji</p>
+  </footer>
+
+<script>
+  // show/hide weight input based on service selection
+  function updateWeightVisibility(){
+    const service = document.querySelector('input[name="service"]:checked').value;
+    const weightRow = document.getElementById('weightRow');
+    if(service === 'clothes'){
+      weightRow.style.display = 'block';
+    } else {
+      weightRow.style.display = 'none';
+      document.getElementById('weight').value = '';
+    }
+  }
+
+  document.addEventListener('change', function(e){
+    if(e.target.name === 'service') updateWeightVisibility();
+  });
+
+  // init
+  updateWeightVisibility();
+</script>
+</body>
+</html>

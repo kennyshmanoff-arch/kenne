@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  color: #222;
+  background: #f6f8fa;
+}
+.hero {
+  background: linear-gradient(90deg, #2b7a78, #3aa6a6);
+  color: #fff;
+  padding: 28px 16px;
+  text-align: center;
+}
+.hero h1 { margin: 0 0 6px; font-size: 1.8rem; }
+.hero p { margin: 0; opacity: 0.95; }
+.contact { margin-top: 8px; font-size: 0.95rem; }
+
+.container {
+  max-width: 840px;
+  margin: 22px auto;
+  padding: 0 16px;
+}
+
+.order-form {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15,15,15,0.06);
+}
+
+.form-row { margin-bottom: 12px; }
+.form-row label { display:block; margin-bottom:6px; font-weight:600; }
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="number"],
+.form-row input[type="tel"] {
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+fieldset { border:1px solid #eee; padding:10px; border-radius:6px; }
+legend { font-weight:700; padding:0 6px; }
+
+.btn {
+  display:inline-block;
+  background:#2b7a78;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.info { margin-top:14px; padding:12px; font-size:0.95rem; }
+.order-summary { background:#fff; padding:20px; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.06); }
+.flashes { list-style:none; padding:8px 12px; background:#fff2b2; border-radius:6px; margin-bottom:12px; }
+footer { text-align:center; padding:14px 8px; color:#666; font-size:0.9rem; }
